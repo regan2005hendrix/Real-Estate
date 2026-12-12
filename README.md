@@ -1,5 +1,8 @@
 # OZONE & BREEZE — Interactive Real Estate Showcase
 
+> [!TIP]
+> **For the best view, open the [live website](https://ozone-new-york-412.mysticchalet8.chatgpt.site/) on a desktop in full screen** (F11 on Windows). Move your cursor over the tower to select a floor, then try the Sunset, Night, Fog/Coastal Haze, and Sunrise views.
+
 [Explore the live site](https://ozone-new-york-412.mysticchalet8.chatgpt.site/)
 
 ![OZONE tower and skyline preview](dist/assets/ozone-hero.webp)
