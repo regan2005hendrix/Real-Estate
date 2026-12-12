@@ -4,13 +4,25 @@
 
 ![OZONE tower and skyline preview](dist/assets/ozone-hero.webp)
 
-This project explores how a prospective buyer might experience a property before visiting it. Visitors can switch between OZONE New York and BREEZE Bandra, select a floor, change the skyline atmosphere, and look around illustrative residences, reception areas, and amenities.
+## The problem I saw
 
-The experience uses HTML, CSS, JavaScript, Canvas, and panoramic imagery to create a 3D-style guided tour. The scenes are illustrative; this is not a walkable 3D model or a source of verified property plans, prices, or availability.
+A static property gallery shows what a building looks like, but leaves visitors to piece together the floors, views, and amenities in their heads. I wanted someone exploring a home online to get a better sense of the place before deciding what to see in person.
+
+## What I built
+
+I turned that idea into a 3D-style, browser-based property experience for **OZONE New York** and **BREEZE Bandra**. Visitors can switch between the two properties, choose a floor, preview illustrative residence interiors and outlooks, explore reception and amenity scenes, and change the skyline atmosphere from sunset to night, fog, or sunrise.
+
+I built the interactions with HTML, CSS, JavaScript, Canvas, and panoramic imagery. Floor selection and guided transitions connect the building view to the spaces inside.
+
+## Impact
+
+The experience brings the building, floor, view, and shared spaces into one journey. It gives visitors more context than a sequence of disconnected images and helps them explore what interests them before an in-person visit. It also demonstrates how an interactive presentation can make a property easier to understand and remember.
+
+This is a concept showcase. Its scenes are illustrative, and I have not measured buyer engagement or conversion. It is not a walkable 3D model or a source of verified plans, prices, or availability.
 
 ## Run locally
 
-The published site is in `dist/` and has no build step:
+The site is in `dist/` and has no build step:
 
 ```bash
 python -m http.server 8000 --directory dist
