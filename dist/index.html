@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>{const arriving=sessionStorage.getItem('ozone-property-arrival');if(arriving){document.documentElement.classList.add('property-arriving');document.documentElement.style.setProperty('--arrival-hero',`url("${arriving}")`)}}</script>
+  <meta name="theme-color" content="#263348">
+  <meta name="description" content="OZONE New York — explore the ground-floor reception, five amenity levels, residences on levels 6 to 108, the rooftop pool, and four city atmospheres.">
+  <title>OZONE — New York, U.S.A. · 412 m</title>
+  <link rel="preload" href="./assets/ozone-hero.webp" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <script src="./ground-viewer.js" defer></script>
+  <script src="./amenity-viewer.js" defer></script>
+  <script src="./property-switch.js" defer></script>
+</head>
+<body>
+  <main id="experience" class="experience" data-mode="weather">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="residence-stage" class="residence-stage" data-phase="start" aria-hidden="true">
+      <img id="residence-exterior" class="residence-photo residence-exterior" src="./assets/ozone-hero.webp" alt="">
+      <img id="residence-interior" class="residence-photo residence-interior" alt="">
+      <img id="residence-outlook" class="residence-photo residence-outlook" alt="">
+      <div class="residence-target"><span class="residence-target-line"></span><span>LEVEL <b id="residence-target-level">72</b></span></div>
+      <div class="residence-wash"></div>
+    </div>
+    <div id="amenity-stage" class="amenity-stage" data-phase="start" aria-hidden="true">
+      <img class="amenity-exterior" src="./assets/ozone-hero.webp" alt="">
+      <img id="amenity-previous" class="amenity-previous" alt="">
+      <img id="amenity-photo" class="amenity-photo" alt="">
+      <canvas id="amenity-viewer" aria-label="Interactive look-around view of the selected amenity"></canvas>
+      <div class="amenity-curtain" aria-hidden="true"></div>
+      <div id="amenity-loading" class="amenity-loading" hidden>Preparing the look-around view…</div>
+      <div class="amenity-target"><span class="residence-target-line"></span><span>LEVEL <b id="amenity-target-level">1</b></span></div>
+    </div>
+    <div id="ground-stage" class="ground-stage" aria-hidden="true">
+      <canvas id="ground-viewer" aria-label="Interactive 360-degree view of the OZONE ground-floor reception"></canvas>
+      <div class="ground-loading" id="ground-loading">Preparing the reception view…</div>
+    </div>
+    <div id="roof-stage" class="roof-stage" data-phase="start" aria-hidden="true">
+      <img class="roof-photo roof-tower" src="./assets/ozone-hero.webp" alt="">
+      <img class="roof-photo roof-pool" src="./assets/ozone-pool.webp" alt="">
+      <div class="roof-glint"></div>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <a href="./" class="brand" aria-label="OZONE, back to the beginning">
+        <span class="brand-mark">O</span><span class="brand-name">OZONE</span>
+      </a>
+      <div class="location"><span class="location-dot"></span>NEW YORK, U.S.A. <span class="location-rule"></span> 412 M</div>
+    </header>
+    <nav class="property-selector glass" aria-label="Choose property">
+      <span class="property-current" aria-current="page">OZONE · NEW YORK</span>
+      <a href="./breeze.html" data-property-switch data-from="./assets/ozone-hero.webp" data-to="./assets/breeze/breeze-hero.webp">BREEZE · BANDRA</a>
+    </nav>
+
+    <div class="intro" id="intro">
+      <p class="eyebrow">A NEW PERSPECTIVE ON NEW YORK</p>
+      <h1>Live <em>above</em><br>the ordinary.</h1>
+      <p class="intro-note">An address shaped by the sky. Find the level that feels like yours.</p>
+    </div>
+
+    <section class="floor-card glass" id="floor-card" aria-label="Choose your floor">
+      <div class="card-top"><span id="card-category">THE RESIDENCES</span><span class="card-star">✳</span></div>
+      <h2>Choose your floor</h2>
+      <div class="level-row">
+        <div class="level-label">LEVEL</div>
+        <div class="number-window" aria-live="polite" aria-atomic="true"><span id="number-old" class="number-old"></span><span id="number-new" class="number-new">72</span></div>
+        <div class="stepper">
+          <button id="up" class="step glass-control" type="button" aria-label="Higher floor">↑</button>
+          <button id="down" class="step glass-control" type="button" aria-label="Lower floor">↓</button>
+        </div>
+      </div>
+      <div class="tier"><span id="tier-name">THE SKYLINE</span><span class="tier-rule"></span><span id="tier-range">70—79</span></div>
+      <p class="card-note" id="card-note">Space to see beyond the city.</p>
+      <button id="enter" class="enter glass-control" type="button"><span id="enter-label">Enter level 72</span><span class="enter-arrow">↗</span></button>
+      <div class="card-bottom"><span>G · 1 — 108 · CROWN</span></div>
+      <button id="view-weather" class="view-weather" type="button">Explore the skyline <span>↗</span></button>
+    </section>
+
+    <section id="amenity-panel" class="amenity-panel" aria-label="Amenity level" inert>
+      <p class="residence-kicker">OZONE / AMENITIES <span id="amenity-floor">LEVEL 1</span></p>
+      <h2 id="amenity-heading">The play room</h2>
+      <p id="amenity-description"></p>
+      <p class="amenity-instruction">Drag to explore the room · Scroll to zoom</p>
+      <div class="residence-actions">
+        <button id="amenity-next" class="residence-return glass glass-control" type="button">Next amenity <span>↗</span></button>
+        <button id="amenity-return" class="residence-return glass glass-control" type="button">Choose another floor <span>↗</span></button>
+      </div>
+    </section>
+
+    <div class="chapter" id="chapter" aria-live="polite"><span class="chapter-index">OZONE / THE JOURNEY</span><span id="chapter-title">The ascent</span></div>
+    <button id="skip" class="skip glass glass-control" type="button">Explore skyline <span>↗</span></button>
+
+    <section id="residence-panel" class="residence-panel" aria-live="polite" inert>
+      <p class="residence-kicker">OZONE / PRIVATE RESIDENCES <span id="residence-range">ILLUSTRATIVE · LEVELS 70—79</span></p>
+      <h2 id="residence-heading">Level 72</h2>
+      <p id="residence-description">Space to see beyond the city.</p>
+      <div class="residence-actions">
+        <div class="residence-switch glass" role="group" aria-label="Residence view">
+          <button type="button" class="residence-view active" data-view="interior" aria-pressed="true">Inside</button>
+          <button type="button" class="residence-view" data-view="outlook" aria-pressed="false">The view</button>
+        </div>
+        <button id="residence-return" class="residence-return glass glass-control" type="button">Choose another floor <span>↗</span></button>
+      </div>
+    </section>
+
+    <section id="ground-panel" class="ground-panel" aria-label="Ground-floor reception" inert>
+      <p class="residence-kicker">OZONE / GROUND FLOOR</p>
+      <h2>The arrival</h2>
+      <p>Look around the reception. Drag to turn, scroll to zoom, or use the arrow keys.</p>
+      <button id="ground-return" class="residence-return glass glass-control" type="button">Choose a floor <span>↗</span></button>
+    </section>
+
+    <nav class="weather-nav" id="weather-nav" aria-label="Choose atmosphere">
+      <div class="weather-capsule glass" id="weather-capsule">
+        <span id="weather-choice" class="weather-choice" aria-hidden="true"></span>
+        <span id="weather-lens" class="weather-lens" aria-hidden="true"></span>
+        <button class="weather-option active" data-weather="dusk" type="button" aria-pressed="true">Sunset</button>
+        <button class="weather-option" data-weather="night" type="button" aria-pressed="false">Night</button>
+        <button class="weather-option" data-weather="fog" type="button" aria-pressed="false">Fog</button>
+        <button class="weather-option" data-weather="sunrise" type="button" aria-pressed="false">Sunrise</button>
+      </div>
+      <button id="choose-again" class="choose-again glass glass-control" type="button">Choose your floor <span>↗</span></button>
+    </nav>
+
+    <div class="footerline"><span>PRIVATE RESIDENCES · NEW YORK, U.S.A.</span><span>WHERE THE CITY BECOMES SKY</span></div>
+  </main>
+</body>
+</html>
